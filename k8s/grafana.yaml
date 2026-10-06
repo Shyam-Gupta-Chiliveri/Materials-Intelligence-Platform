@@ -1,0 +1,1023 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-provisioning
+  namespace: monitoring
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus:9090
+        isDefault: true
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: default
+        folder: Materials Intelligence
+        type: file
+        options:
+          path: /var/lib/grafana/dashboards
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoring
+data:
+  platform.json: |
+    {
+      "annotations": {
+        "list": []
+      },
+      "editable": false,
+      "fiscalYearStartMonth": 0,
+      "graphTooltip": 1,
+      "links": [
+        {
+          "asDropdown": false,
+          "icon": "external",
+          "includeVars": false,
+          "keepTime": false,
+          "tags": [],
+          "targetBlank": true,
+          "title": "Case desk (Agentic AI)",
+          "tooltip": "Open the Agentic AI application",
+          "type": "link",
+          "url": "https://138.2.179.154.sslip.io"
+        },
+        {
+          "asDropdown": false,
+          "icon": "external",
+          "includeVars": false,
+          "keepTime": false,
+          "tags": [],
+          "targetBlank": true,
+          "title": "Microscope (SEM classifier)",
+          "tooltip": "Open the SEM classifier",
+          "type": "link",
+          "url": "https://sem.138.2.179.154.sslip.io"
+        },
+        {
+          "asDropdown": false,
+          "icon": "external",
+          "includeVars": false,
+          "keepTime": false,
+          "tags": [],
+          "targetBlank": true,
+          "title": "Standards desk (RAG)",
+          "tooltip": "Open the RAG assistant",
+          "type": "link",
+          "url": "https://rag.138.2.179.154.sslip.io"
+        }
+      ],
+      "liveNow": true,
+      "panels": [
+        {
+          "id": 1,
+          "type": "text",
+          "title": "",
+          "gridPos": {
+            "h": 6,
+            "w": 24,
+            "x": 0,
+            "y": 0
+          },
+          "transparent": true,
+          "options": {
+            "mode": "html",
+            "code": {
+              "language": "html",
+              "showLineNumbers": false,
+              "showMiniMap": false
+            },
+            "content": "<div style=\"font-family:Helvetica Neue,Arial,sans-serif;padding:8px 4px 4px;\">\n<div style=\"display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #3a3a3a;padding-bottom:16px;margin-bottom:14px;\">\n  <div>\n    <div style=\"letter-spacing:.28em;font-size:11px;color:#8b8b8b;font-weight:500;\">FRANKFURT OPERATIONS · LIVE</div>\n    <div style=\"font-size:32px;font-weight:300;letter-spacing:.06em;color:#f3f3f3;margin-top:6px;\">MATERIALS INTELLIGENCE</div>\n  </div>\n  <div style=\"text-align:right;font-size:12px;color:#9a9a9a;letter-spacing:.04em;line-height:1.5;\">\n    Plant board · not the AI product<br/>Status, speed, and health of three public apps\n  </div>\n</div>\n<p style=\"margin:0;max-width:900px;color:#c8c8c8;font-size:15px;line-height:1.55;font-weight:300;\">\nGreen means a visitor can open that application. The milliseconds are how long the public website took to answer. Charts below are the Frankfurt computer — not test scores for the models.\n</p>\n</div>"
+          }
+        },
+        {
+          "id": 10,
+          "type": "stat",
+          "title": "01  ·  Case desk (Agentic AI)",
+          "description": "Main AI for a failed steel part. Combines standards, heat treatment, SEM and motor load into one answer.",
+          "gridPos": {
+            "h": 6,
+            "w": 8,
+            "x": 0,
+            "y": 6
+          },
+          "targets": [
+            {
+              "expr": "probe_success{app=\"Agentic AI\"}",
+              "legendFormat": "status",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "mappings": [
+                {
+                  "type": "value",
+                  "options": {
+                    "0": {
+                      "color": "#8B1E1E",
+                      "index": 1,
+                      "text": "OFFLINE"
+                    },
+                    "1": {
+                      "color": "#1F6B4A",
+                      "index": 0,
+                      "text": "IN SERVICE"
+                    }
+                  }
+                }
+              ],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#8B1E1E",
+                    "value": null
+                  },
+                  {
+                    "color": "#1F6B4A",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 11,
+          "type": "stat",
+          "title": "02  ·  Microscope (SEM classifier)",
+          "description": "Looks at a SEM photo of the fracture and shows ductile dimples versus brittle cleavage.",
+          "gridPos": {
+            "h": 6,
+            "w": 8,
+            "x": 8,
+            "y": 6
+          },
+          "targets": [
+            {
+              "expr": "probe_success{app=\"SEM classifier\"}",
+              "legendFormat": "status",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "mappings": [
+                {
+                  "type": "value",
+                  "options": {
+                    "0": {
+                      "color": "#8B1E1E",
+                      "index": 1,
+                      "text": "OFFLINE"
+                    },
+                    "1": {
+                      "color": "#1F6B4A",
+                      "index": 0,
+                      "text": "IN SERVICE"
+                    }
+                  }
+                }
+              ],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#8B1E1E",
+                    "value": null
+                  },
+                  {
+                    "color": "#1F6B4A",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 12,
+          "type": "stat",
+          "title": "03  ·  Standards desk (RAG)",
+          "description": "Answers ISO/DIN and lab-procedure questions from a library of technical documents.",
+          "gridPos": {
+            "h": 6,
+            "w": 8,
+            "x": 16,
+            "y": 6
+          },
+          "targets": [
+            {
+              "expr": "probe_success{app=\"RAG assistant\"}",
+              "legendFormat": "status",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "mappings": [
+                {
+                  "type": "value",
+                  "options": {
+                    "0": {
+                      "color": "#8B1E1E",
+                      "index": 1,
+                      "text": "OFFLINE"
+                    },
+                    "1": {
+                      "color": "#1F6B4A",
+                      "index": 0,
+                      "text": "IN SERVICE"
+                    }
+                  }
+                }
+              ],
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#8B1E1E",
+                    "value": null
+                  },
+                  {
+                    "color": "#1F6B4A",
+                    "value": 1
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 30,
+          "type": "stat",
+          "title": "Case desk  ·  answer time",
+          "description": "How long the Case desk (Agentic AI) public website took to reply. Lower is snappier. This is page speed, not how smart the model is.",
+          "gridPos": {
+            "h": 5,
+            "w": 8,
+            "x": 0,
+            "y": 12
+          },
+          "targets": [
+            {
+              "expr": "probe_duration_seconds{app=\"Agentic AI\"}",
+              "legendFormat": "answer time",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "decimals": 2,
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#1F6B4A",
+                    "value": null
+                  },
+                  {
+                    "color": "#C4A35A",
+                    "value": 2
+                  },
+                  {
+                    "color": "#8B1E1E",
+                    "value": 5
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 31,
+          "type": "stat",
+          "title": "Microscope  ·  answer time",
+          "description": "How long the Microscope (SEM classifier) public website took to reply. A jump often means someone just opened the classifier.",
+          "gridPos": {
+            "h": 5,
+            "w": 8,
+            "x": 8,
+            "y": 12
+          },
+          "targets": [
+            {
+              "expr": "probe_duration_seconds{app=\"SEM classifier\"}",
+              "legendFormat": "answer time",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "decimals": 2,
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#1F6B4A",
+                    "value": null
+                  },
+                  {
+                    "color": "#C4A35A",
+                    "value": 2
+                  },
+                  {
+                    "color": "#8B1E1E",
+                    "value": 5
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 32,
+          "type": "stat",
+          "title": "Standards desk  ·  answer time",
+          "description": "How long the Standards desk (RAG) public website took to reply. Lower is snappier.",
+          "gridPos": {
+            "h": 5,
+            "w": 8,
+            "x": 16,
+            "y": 12
+          },
+          "targets": [
+            {
+              "expr": "probe_duration_seconds{app=\"RAG assistant\"}",
+              "legendFormat": "answer time",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "decimals": 2,
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#1F6B4A",
+                    "value": null
+                  },
+                  {
+                    "color": "#C4A35A",
+                    "value": 2
+                  },
+                  {
+                    "color": "#8B1E1E",
+                    "value": 5
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "area",
+            "justifyMode": "auto",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 5,
+          "type": "gauge",
+          "title": "Share of apps open to visitors",
+          "description": "100% = all three public websites respond. 67% = one is down. 0% = none respond. This is availability, not how smart the models are.",
+          "gridPos": {
+            "h": 7,
+            "w": 6,
+            "x": 0,
+            "y": 17
+          },
+          "targets": [
+            {
+              "expr": "100 * avg(probe_success{job=\"blackbox-https\"})",
+              "legendFormat": "open to visitors",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "min": 0,
+              "max": 100,
+              "unit": "percent",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#8B1E1E",
+                    "value": null
+                  },
+                  {
+                    "color": "#C4A35A",
+                    "value": 50
+                  },
+                  {
+                    "color": "#1F6B4A",
+                    "value": 99.5
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "showThresholdLabels": false,
+            "showThresholdMarkers": true
+          }
+        },
+        {
+          "id": 40,
+          "type": "stat",
+          "title": "HTTPS lock  ·  days left",
+          "description": "Days until the public HTTPS certificate expires. Let's Encrypt renews automatically. Below 14 days would need attention.",
+          "gridPos": {
+            "h": 7,
+            "w": 6,
+            "x": 6,
+            "y": 17
+          },
+          "targets": [
+            {
+              "expr": "(min(probe_ssl_earliest_cert_expiry) - time()) / 86400",
+              "legendFormat": "days left",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "none",
+              "decimals": 0,
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#8B1E1E",
+                    "value": null
+                  },
+                  {
+                    "color": "#C4A35A",
+                    "value": 14
+                  },
+                  {
+                    "color": "#1F6B4A",
+                    "value": 30
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 41,
+          "type": "stat",
+          "title": "Disk reserve",
+          "description": "Free disk on the Frankfurt computer. Near 0 GB would mean the machine is full.",
+          "gridPos": {
+            "h": 7,
+            "w": 6,
+            "x": 12,
+            "y": 17
+          },
+          "targets": [
+            {
+              "expr": "max(node_filesystem_avail_bytes{fstype=\"ext4\"})",
+              "legendFormat": "free disk",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "decimals": 1,
+              "color": {
+                "mode": "thresholds"
+              },
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "#8B1E1E",
+                    "value": null
+                  },
+                  {
+                    "color": "#C4A35A",
+                    "value": 2147483648
+                  },
+                  {
+                    "color": "#1F6B4A",
+                    "value": 10737418240
+                  }
+                ]
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 42,
+          "type": "stat",
+          "title": "Computer uptime",
+          "description": "How long the Frankfurt machine has been running since the last restart.",
+          "gridPos": {
+            "h": 7,
+            "w": 6,
+            "x": 18,
+            "y": 17
+          },
+          "targets": [
+            {
+              "expr": "node_time_seconds - node_boot_time_seconds",
+              "legendFormat": "uptime",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#7A9E8A"
+              }
+            }
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "orientation": "auto",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "id": 20,
+          "type": "timeseries",
+          "title": "Processor load  ·  how hard the Frankfurt computer is working",
+          "description": "0% = idle. 100% = all 4 processors fully busy. A quiet hour is often below 20%. A rise usually means someone opened the Microscope (SEM classifier). This is not a grade for the AI.",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 0,
+            "y": 24
+          },
+          "targets": [
+            {
+              "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))",
+              "legendFormat": "Load",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percent",
+              "min": 0,
+              "max": 100,
+              "custom": {
+                "drawStyle": "line",
+                "lineWidth": 2,
+                "fillOpacity": 12,
+                "spanNulls": true,
+                "showPoints": "never",
+                "gradientMode": "opacity"
+              },
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#C4A35A"
+              }
+            }
+          },
+          "options": {
+            "legend": {
+              "displayMode": "hidden",
+              "showLegend": false
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        },
+        {
+          "id": 21,
+          "type": "timeseries",
+          "title": "Memory reserve  ·  unused RAM on the 24 GB machine",
+          "description": "How much memory is still free. Near 0 GB would mean the computer is full. Around 20 GB free means the plant has spare capacity.",
+          "gridPos": {
+            "h": 8,
+            "w": 12,
+            "x": 12,
+            "y": 24
+          },
+          "targets": [
+            {
+              "expr": "node_memory_MemAvailable_bytes",
+              "legendFormat": "Free memory",
+              "refId": "A"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "bytes",
+              "custom": {
+                "drawStyle": "line",
+                "lineWidth": 2,
+                "fillOpacity": 12,
+                "spanNulls": true,
+                "showPoints": "never",
+                "gradientMode": "opacity"
+              },
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#7A9E8A"
+              }
+            }
+          },
+          "options": {
+            "legend": {
+              "displayMode": "hidden",
+              "showLegend": false
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        },
+        {
+          "id": 33,
+          "type": "timeseries",
+          "title": "Answer time  ·  how long each public website takes to reply",
+          "description": "Case desk (Agentic AI), Microscope (SEM classifier), and Standards desk (RAG). Spikes mean the site was slow for a moment — often a cold start or a visitor using the Microscope. Not a grade for the AI.",
+          "gridPos": {
+            "h": 9,
+            "w": 24,
+            "x": 0,
+            "y": 32
+          },
+          "targets": [
+            {
+              "expr": "probe_duration_seconds{app=\"Agentic AI\"}",
+              "legendFormat": "Case desk (Agentic AI)",
+              "refId": "A"
+            },
+            {
+              "expr": "probe_duration_seconds{app=\"SEM classifier\"}",
+              "legendFormat": "Microscope (SEM classifier)",
+              "refId": "B"
+            },
+            {
+              "expr": "probe_duration_seconds{app=\"RAG assistant\"}",
+              "legendFormat": "Standards desk (RAG)",
+              "refId": "C"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "min": 0,
+              "custom": {
+                "drawStyle": "line",
+                "lineWidth": 2,
+                "fillOpacity": 8,
+                "spanNulls": true,
+                "showPoints": "never",
+                "gradientMode": "opacity"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Case desk (Agentic AI)"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "fixed",
+                      "fixedColor": "#C4A35A"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Microscope (SEM classifier)"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "fixed",
+                      "fixedColor": "#7A9E8A"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Standards desk (RAG)"
+                },
+                "properties": [
+                  {
+                    "id": "color",
+                    "value": {
+                      "mode": "fixed",
+                      "fixedColor": "#8A9BB0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "showLegend": true
+            },
+            "tooltip": {
+              "mode": "multi"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "type": "text",
+          "title": "",
+          "gridPos": {
+            "h": 5,
+            "w": 24,
+            "x": 0,
+            "y": 41
+          },
+          "transparent": true,
+          "options": {
+            "mode": "html",
+            "code": {
+              "language": "html",
+              "showLineNumbers": false,
+              "showMiniMap": false
+            },
+            "content": "<div style=\"font-family:Helvetica Neue,Arial,sans-serif;color:#bdbdbd;font-size:13px;line-height:1.65;font-weight:300;padding:4px 4px 8px;\">\n<div style=\"letter-spacing:.18em;font-size:11px;color:#8b8b8b;margin-bottom:8px;\">HOW TO READ THIS</div>\n<b style=\"color:#fff;font-weight:500;\">IN SERVICE</b> — the website answers. Click the links at the top to try it. <b style=\"color:#fff;font-weight:500;\">OFFLINE</b> — do not share that link until it is green again.<br/>\n<b style=\"color:#fff;font-weight:500;\">Answer time</b> — milliseconds/seconds the public page took to reply. Green is snappy. Gold is slow. Red is too slow.<br/>\n<b style=\"color:#fff;font-weight:500;\">HTTPS lock</b> — days left on the security certificate. <b style=\"color:#fff;font-weight:500;\">Disk</b> and <b style=\"color:#fff;font-weight:500;\">uptime</b> are the Frankfurt computer.<br/><br/>\nThree applications on Kubernetes (Oracle Cloud Always Free): Case desk (Agentic AI), Microscope (SEM classifier), and Standards desk (RAG). Prometheus checks each public address every 15 seconds. Cost of the plant: €0.\n</div>"
+          }
+        }
+      ],
+      "refresh": "10s",
+      "schemaVersion": 39,
+      "tags": [
+        "plant",
+        "materials"
+      ],
+      "templating": {
+        "list": []
+      },
+      "time": {
+        "from": "now-1h",
+        "to": "now"
+      },
+      "timezone": "browser",
+      "title": "Frankfurt plant · live board",
+      "uid": "mi-platform",
+      "version": 4
+    }
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:11.3.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: GF_AUTH_ANONYMOUS_ENABLED
+              value: "true"
+            - name: GF_AUTH_ANONYMOUS_ORG_ROLE
+              value: "Viewer"
+            - name: GF_AUTH_DISABLE_LOGIN_FORM
+              value: "false"
+            - name: GF_USERS_DEFAULT_THEME
+              value: "dark"
+            - name: GF_PANELS_DISABLE_SANITIZE_HTML
+              value: "true"
+            - name: GF_NEWS_NEWS_FEED_ENABLED
+              value: "false"
+            - name: GF_ANALYTICS_REPORTING_ENABLED
+              value: "false"
+            - name: GF_ANALYTICS_CHECK_FOR_UPDATES
+              value: "false"
+            - name: GF_SERVER_ROOT_URL
+              value: https://grafana.138.2.179.154.sslip.io
+            - name: GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH
+              value: /var/lib/grafana/dashboards/platform.json
+            - name: GF_SECURITY_ADMIN_USER
+              value: admin
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-admin
+                  key: password
+          volumeMounts:
+            - name: provisioning-datasources
+              mountPath: /etc/grafana/provisioning/datasources
+            - name: provisioning-dashboards
+              mountPath: /etc/grafana/provisioning/dashboards
+            - name: dashboards
+              mountPath: /var/lib/grafana/dashboards
+          resources:
+            requests:
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: provisioning-datasources
+          configMap:
+            name: grafana-provisioning
+            items:
+              - key: datasources.yaml
+                path: datasources.yaml
+        - name: provisioning-dashboards
+          configMap:
+            name: grafana-provisioning
+            items:
+              - key: dashboards.yaml
+                path: dashboards.yaml
+        - name: dashboards
+          configMap:
+            name: grafana-dashboards
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30300
