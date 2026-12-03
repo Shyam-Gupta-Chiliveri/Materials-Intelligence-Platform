@@ -3,7 +3,9 @@
 This repository is the **Grafana operations board** for three public materials-engineering apps. It is not the AI itself. Prometheus checks whether each website is up, how fast it answers, and how the Frankfurt computer is doing. Grafana is the wall display.
 
 **Live board (no login as Viewer):**  
-[https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform](https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform)
+[https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/)
+
+Kubernetes monitoring (node and workloads from the same plant): [https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/)
 
 Hosted on Oracle Cloud Always Free (Ampere ARM, Frankfurt) with k3s, Prometheus, and Grafana. Cost: **€0**.
 
