@@ -2,10 +2,12 @@
 
 This repository is the **Grafana operations board** for three public materials-engineering apps. It is not the AI itself. Prometheus checks whether each website is up, how fast it answers, and how the Frankfurt computer is doing. Grafana is the wall display.
 
-**Live board (no login as Viewer):**  
-[https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/grafana/)
+**Live board (Grafana Cloud, no login):**  
+[https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345](https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345)
 
-Kubernetes monitoring (node and workloads from the same plant): [https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/k8s/)
+Kubernetes monitoring: [https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56](https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56)
+
+Both boards now run on Grafana Cloud. Grafana Cloud Synthetic Monitoring checks the public sites from Frankfurt. The Oracle VM panels (CPU, memory, disk, uptime) show No data since that machine was retired.
 
 Hosted on Oracle Cloud Always Free (Ampere ARM, Frankfurt) with k3s, Prometheus, and Grafana. Cost: **€0**.
 
