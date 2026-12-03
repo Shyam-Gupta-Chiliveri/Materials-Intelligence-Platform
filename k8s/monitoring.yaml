@@ -19,10 +19,10 @@ data:
         params:
           module: [http_2xx]
         static_configs:
-          - targets: ["https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/"]
+          - targets: ["https://shyam-sunder-chiliveri-materials-intelligence.hf.space/"]
             labels:
               app: "Agentic AI"
-          - targets: ["https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/"]
+          - targets: ["https://shyam-sunder-chiliveri-sem-classifier.hf.space/"]
             labels:
               app: "SEM classifier"
           - targets: ["https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/"]
