@@ -46,7 +46,7 @@ data:
           "title": "Case desk (Agentic AI)",
           "tooltip": "Open the Agentic AI application",
           "type": "link",
-          "url": "https://huggingface.co/spaces/Shyam-sunder-Chiliveri/materials-intelligence"
+          "url": "https://shyam-sunder-chiliveri-materials-intelligence.hf.space"
         },
         {
           "asDropdown": false,
@@ -58,7 +58,7 @@ data:
           "title": "Microscope (SEM classifier)",
           "tooltip": "Open the SEM classifier",
           "type": "link",
-          "url": "https://huggingface.co/spaces/Shyam-sunder-Chiliveri/sem-classifier"
+          "url": "https://shyam-sunder-chiliveri-sem-classifier.hf.space"
         },
         {
           "asDropdown": false,

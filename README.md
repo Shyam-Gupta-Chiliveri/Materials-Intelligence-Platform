@@ -15,8 +15,8 @@ This Grafana was built to watch the three tools below. Green on the board means 
 
 | Tool | What it is | Live app |
 |---|---|---|
-| **01 · Case desk (Agentic AI)** | Case desk for a failed steel part | [https://huggingface.co/spaces/Shyam-sunder-Chiliveri/materials-intelligence](https://huggingface.co/spaces/Shyam-sunder-Chiliveri/materials-intelligence) |
-| **02 · Microscope (SEM classifier)** | SEM photo: ductile dimples vs brittle cleavage | [https://huggingface.co/spaces/Shyam-sunder-Chiliveri/sem-classifier](https://huggingface.co/spaces/Shyam-sunder-Chiliveri/sem-classifier) |
+| **01 · Case desk (Agentic AI)** | Case desk for a failed steel part | [https://shyam-sunder-chiliveri-materials-intelligence.hf.space](https://shyam-sunder-chiliveri-materials-intelligence.hf.space) |
+| **02 · Microscope (SEM classifier)** | SEM photo: ductile dimples vs brittle cleavage | [https://shyam-sunder-chiliveri-sem-classifier.hf.space](https://shyam-sunder-chiliveri-sem-classifier.hf.space) |
 | **03 · Standards desk (RAG)** | ISO/DIN and lab-procedure questions | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/) |
 
 Project page: [https://shyam-gupta-chiliveri.github.io/materials-intelligence/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/)
