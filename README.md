@@ -3,9 +3,9 @@
 This repository is the **Grafana operations board** for three public materials-engineering apps. It is not the AI itself. Prometheus checks whether each website is up, how fast it answers, and how the Frankfurt computer is doing. Grafana is the wall display.
 
 **Live board (no login as Viewer):**  
-[https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform](https://grafana.138.2.179.154.sslip.io/d/mi-platform/materials-intelligence-platform)
+[https://shyam-gupta-chiliveri.github.io/materials-intelligence/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/)
 
-Hosted on Oracle Cloud Always Free (Ampere ARM, Frankfurt) with k3s, Prometheus, and Grafana. Cost: **€0**.
+The three desks are GitHub Pages sites. This repo keeps the Kubernetes and Prometheus files that used to watch them.
 
 ## Built for these apps
 
@@ -13,9 +13,9 @@ This Grafana was built to watch the three tools below. Green on the board means 
 
 | Tool | What it is | Live app |
 |---|---|---|
-| **01 · Case desk (Agentic AI)** | Case desk for a failed steel part | [https://138.2.179.154.sslip.io](https://138.2.179.154.sslip.io) |
-| **02 · Microscope (SEM classifier)** | SEM photo: ductile dimples vs brittle cleavage | [https://sem.138.2.179.154.sslip.io](https://sem.138.2.179.154.sslip.io) |
-| **03 · Standards desk (RAG)** | ISO/DIN and lab-procedure questions | [https://rag.138.2.179.154.sslip.io](https://rag.138.2.179.154.sslip.io) |
+| **01 · Case desk (Agentic AI)** | Case desk for a failed steel part | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/) |
+| **02 · Microscope (SEM classifier)** | SEM photo: ductile dimples vs brittle cleavage | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/) |
+| **03 · Standards desk (RAG)** | ISO/DIN and lab-procedure questions | [https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/) |
 
 Project page: [https://shyam-gupta-chiliveri.github.io/materials-intelligence/](https://shyam-gupta-chiliveri.github.io/materials-intelligence/)
 
@@ -44,7 +44,7 @@ k8s/
   monitoring.yaml        Prometheus, node-exporter, blackbox
   grafana.yaml           Grafana + provisioned dashboard
   dashboards/platform.json
-terraform/               Oracle Cloud VM and network (do not apply over the live VM)
+terraform/               old VM and network files; the live desks are GitHub Pages
 scripts/bootstrap.sh     install k3s, import image, apply manifests
 ```
 

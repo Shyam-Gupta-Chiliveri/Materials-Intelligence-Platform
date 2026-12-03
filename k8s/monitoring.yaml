@@ -19,13 +19,13 @@ data:
         params:
           module: [http_2xx]
         static_configs:
-          - targets: ["https://138.2.179.154.sslip.io"]
+          - targets: ["https://shyam-gupta-chiliveri.github.io/materials-intelligence/case/"]
             labels:
               app: "Agentic AI"
-          - targets: ["https://sem.138.2.179.154.sslip.io"]
+          - targets: ["https://shyam-gupta-chiliveri.github.io/materials-intelligence/sem/"]
             labels:
               app: "SEM classifier"
-          - targets: ["https://rag.138.2.179.154.sslip.io"]
+          - targets: ["https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/"]
             labels:
               app: "RAG assistant"
         relabel_configs:
