@@ -1,0 +1,1513 @@
+{
+  "annotations": {
+    "list": []
+  },
+  "description": "k3s workloads of the Materials Intelligence platform, now hosted on Hugging Face Spaces and GitHub Pages, monitored with Grafana Cloud Synthetic Monitoring from Frankfurt.",
+  "editable": true,
+  "graphTooltip": 1,
+  "links": [
+    {
+      "icon": "dashboard",
+      "targetBlank": true,
+      "title": "Main board",
+      "type": "link",
+      "url": "https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345"
+    },
+    {
+      "icon": "doc",
+      "targetBlank": true,
+      "title": "Manifests",
+      "type": "link",
+      "url": "https://github.com/Shyam-Gupta-Chiliveri/Materials-Intelligence-Platform"
+    }
+  ],
+  "panels": [
+    {
+      "description": "Board header: what is monitored, where it runs now, and links to the apps and the main board.",
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "content": "<div style=\"font-family:Helvetica Neue,Arial,sans-serif;padding:8px 4px 4px;\">\n<div style=\"display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #3a3a3a;padding-bottom:14px;margin-bottom:12px;\">\n  <div>\n    <div style=\"letter-spacing:.28em;font-size:11px;color:#8b8b8b;font-weight:500;\">KUBERNETES MONITORING · WORKLOADS</div>\n    <div style=\"font-size:30px;font-weight:300;letter-spacing:.06em;color:#f3f3f3;margin-top:6px;\">MATERIALS INTELLIGENCE · k3s</div>\n  </div>\n  <div style=\"text-align:right;font-size:12px;color:#9a9a9a;letter-spacing:.04em;line-height:1.5;\">\n    Cluster <b style=\"color:#d8d9da\">materials-intelligence</b> · namespaces <code>materials</code>, <code>monitoring</code><br/>Probes: Grafana Cloud Synthetic Monitoring · Frankfurt\n  </div>\n</div>\n<p style=\"margin:0;max-width:1100px;color:#c8c8c8;font-size:14px;line-height:1.55;font-weight:300;\">\nThese workloads first ran as Deployments on a single-node k3s cluster (Oracle Cloud, Frankfurt). That VM has been retired, and the apps now run on Hugging Face Spaces and GitHub Pages. Each row keeps its original Deployment, namespace and NodePort. Every number on this board comes from a live HTTPS check run from Frankfurt every 3 to 5 minutes. Node and pod metrics (CPU, memory, restarts) stopped when the VM was retired, so this board does not show them.\n</p>\n<div style=\"margin-top:10px;font-size:13px;letter-spacing:.02em;\">\n<a href=\"https://shyam-sunder-chiliveri-materials-intelligence.hf.space\" target=\"_blank\" rel=\"noopener\" style=\"color:#8ab4f8;text-decoration:none;\">Case desk · agentic ↗</a> &nbsp;·&nbsp;\n<a href=\"https://shyam-sunder-chiliveri-sem-classifier.hf.space\" target=\"_blank\" rel=\"noopener\" style=\"color:#8ab4f8;text-decoration:none;\">Microscope · sem ↗</a> &nbsp;·&nbsp;\n<a href=\"https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/\" target=\"_blank\" rel=\"noopener\" style=\"color:#8ab4f8;text-decoration:none;\">Standards desk · rag ↗</a> &nbsp;·&nbsp;\n<a href=\"https://braveplateau1456.grafana.net/public-dashboards/8c4f4dcd20e6413d853695ce83fe5345\" target=\"_blank\" rel=\"noopener\" style=\"color:#8ab4f8;text-decoration:none;\">Main board · Frankfurt plant ↗</a> &nbsp;·&nbsp;\n<a href=\"https://github.com/Shyam-Gupta-Chiliveri/Materials-Intelligence-Platform\" target=\"_blank\" rel=\"noopener\" style=\"color:#8ab4f8;text-decoration:none;\">Manifests on GitHub ↗</a>\n</div></div>",
+        "mode": "html"
+      },
+      "title": "",
+      "transparent": true,
+      "type": "text"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Number of workloads with a live Synthetic Monitoring HTTPS check (one per job).",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#3274D9",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 0,
+        "y": 7
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "count(max by (job) (probe_success))",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Workloads monitored",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Workloads whose most recent check failed. 0 means every public URL answered.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1F6B4A",
+                "value": null
+              },
+              {
+                "color": "#8B1E1E",
+                "value": 1
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 3,
+        "y": 7
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "sum(1 - max by (job) (probe_success))",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Workloads down now",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Successful checks divided by all checks across workloads over the last 24 h. Synthetic Monitoring began on 3 Dec 2026, so this covers only the checks run since then.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8B1E1E",
+                "value": null
+              },
+              {
+                "color": "#B5762A",
+                "value": 95
+              },
+              {
+                "color": "#1F6B4A",
+                "value": 99
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 6,
+        "y": 7
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "100 * sum(sum_over_time(probe_success[24h])) / sum(count_over_time(probe_success[24h]))",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Uptime · 24h",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Successful checks divided by all checks across workloads over the last 7 days. Checks started on 3 Dec 2026, so the window is shorter than 7 days for now.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8B1E1E",
+                "value": null
+              },
+              {
+                "color": "#B5762A",
+                "value": 95
+              },
+              {
+                "color": "#1F6B4A",
+                "value": 99
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 10,
+        "y": 7
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "100 * sum(sum_over_time(probe_success[7d])) / sum(count_over_time(probe_success[7d]))",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Uptime · 7d",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Mean of the latest end-to-end check durations (DNS, TLS and HTTP) across workloads.",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1F6B4A",
+                "value": null
+              },
+              {
+                "color": "#B5762A",
+                "value": 1
+              },
+              {
+                "color": "#8B1E1E",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 14,
+        "y": 7
+      },
+      "id": 6,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "avg(max by (job) (probe_duration_seconds))",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Avg response time",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Longest latest check duration of any workload.",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1F6B4A",
+                "value": null
+              },
+              {
+                "color": "#B5762A",
+                "value": 1
+              },
+              {
+                "color": "#8B1E1E",
+                "value": 3
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 18,
+        "y": 7
+      },
+      "id": 7,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "max(probe_duration_seconds)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Slowest response",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Days until the earliest TLS certificate among the workloads expires.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8B1E1E",
+                "value": null
+              },
+              {
+                "color": "#B5762A",
+                "value": 14
+              },
+              {
+                "color": "#1F6B4A",
+                "value": 30
+              }
+            ]
+          },
+          "unit": "suffix: d"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 3,
+        "x": 21,
+        "y": 7
+      },
+      "id": 8,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "min((max by (job) (probe_ssl_earliest_cert_expiry) - time()) / 86400)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Min SSL days left",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "One row per workload. Deployment, namespace and service come from the original k3s manifests. Status, uptime, response time, HTTP code, SSL days and last check come live from Synthetic Monitoring (Frankfurt). Uptime counts only checks since monitoring began on 3 Dec 2026.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#3274D9",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "0": {
+                        "color": "#8B1E1E",
+                        "index": 1,
+                        "text": "DOWN"
+                      },
+                      "1": {
+                        "color": "#1F6B4A",
+                        "index": 0,
+                        "text": "UP"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "mode": "basic",
+                  "type": "color-background"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "Uptime.*"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#8B1E1E",
+                      "value": null
+                    },
+                    {
+                      "color": "#B5762A",
+                      "value": 95
+                    },
+                    {
+                      "color": "#1F6B4A",
+                      "value": 99
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Response"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#1F6B4A",
+                      "value": null
+                    },
+                    {
+                      "color": "#B5762A",
+                      "value": 1
+                    },
+                    {
+                      "color": "#8B1E1E",
+                      "value": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HTTP"
+            },
+            "properties": [
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#8B1E1E",
+                      "value": null
+                    },
+                    {
+                      "color": "#1F6B4A",
+                      "value": 200
+                    },
+                    {
+                      "color": "#B5762A",
+                      "value": 300
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "SSL days"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "#8B1E1E",
+                      "value": null
+                    },
+                    {
+                      "color": "#B5762A",
+                      "value": 14
+                    },
+                    {
+                      "color": "#1F6B4A",
+                      "value": 30
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Last check"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "dateTimeFromNow"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Workload"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 240
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Deployment"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Namespace"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Service (k3s)"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 11
+      },
+      "id": 9,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(max by (job) (probe_success), \"deployment\", \"agentic\", \"job\", \"Agentic AI\"), \"namespace\", \"materials\", \"job\", \"Agentic AI\"), \"service\", \"NodePort 30080\", \"job\", \"Agentic AI\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"Agentic AI\"), \"deployment\", \"sem\", \"job\", \"SEM classifier\"), \"namespace\", \"materials\", \"job\", \"SEM classifier\"), \"service\", \"NodePort 30082\", \"job\", \"SEM classifier\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"SEM classifier\"), \"deployment\", \"rag\", \"job\", \"RAG assistant\"), \"namespace\", \"materials\", \"job\", \"RAG assistant\"), \"service\", \"NodePort 30083\", \"job\", \"RAG assistant\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"RAG assistant\"), \"deployment\", \"quality-copilot\", \"job\", \"SAP BTP Quality Copilot\"), \"namespace\", \"materials\", \"job\", \"SAP BTP Quality Copilot\"), \"service\", \"NodePort 30084\", \"job\", \"SAP BTP Quality Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"SAP BTP Quality Copilot\"), \"deployment\", \"cortex-copilot\", \"job\", \"Snowflake Cortex Copilot\"), \"namespace\", \"materials\", \"job\", \"Snowflake Cortex Copilot\"), \"service\", \"NodePort 30085\", \"job\", \"Snowflake Cortex Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Snowflake Cortex Copilot\"), \"deployment\", \"not in k3s\", \"job\", \"Axle fracture ML\"), \"namespace\", \"-\", \"job\", \"Axle fracture ML\"), \"service\", \"-\", \"job\", \"Axle fracture ML\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Axle fracture ML\"), \"deployment\", \"not in k3s\", \"job\", \"Agentic AI Security Toolchain\"), \"namespace\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"service\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Agentic AI Security Toolchain\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(100 * sum by (job) (sum_over_time(probe_success[24h])) / sum by (job) (count_over_time(probe_success[24h])), \"deployment\", \"agentic\", \"job\", \"Agentic AI\"), \"namespace\", \"materials\", \"job\", \"Agentic AI\"), \"service\", \"NodePort 30080\", \"job\", \"Agentic AI\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"Agentic AI\"), \"deployment\", \"sem\", \"job\", \"SEM classifier\"), \"namespace\", \"materials\", \"job\", \"SEM classifier\"), \"service\", \"NodePort 30082\", \"job\", \"SEM classifier\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"SEM classifier\"), \"deployment\", \"rag\", \"job\", \"RAG assistant\"), \"namespace\", \"materials\", \"job\", \"RAG assistant\"), \"service\", \"NodePort 30083\", \"job\", \"RAG assistant\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"RAG assistant\"), \"deployment\", \"quality-copilot\", \"job\", \"SAP BTP Quality Copilot\"), \"namespace\", \"materials\", \"job\", \"SAP BTP Quality Copilot\"), \"service\", \"NodePort 30084\", \"job\", \"SAP BTP Quality Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"SAP BTP Quality Copilot\"), \"deployment\", \"cortex-copilot\", \"job\", \"Snowflake Cortex Copilot\"), \"namespace\", \"materials\", \"job\", \"Snowflake Cortex Copilot\"), \"service\", \"NodePort 30085\", \"job\", \"Snowflake Cortex Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Snowflake Cortex Copilot\"), \"deployment\", \"not in k3s\", \"job\", \"Axle fracture ML\"), \"namespace\", \"-\", \"job\", \"Axle fracture ML\"), \"service\", \"-\", \"job\", \"Axle fracture ML\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Axle fracture ML\"), \"deployment\", \"not in k3s\", \"job\", \"Agentic AI Security Toolchain\"), \"namespace\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"service\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Agentic AI Security Toolchain\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(100 * sum by (job) (sum_over_time(probe_success[7d])) / sum by (job) (count_over_time(probe_success[7d])), \"deployment\", \"agentic\", \"job\", \"Agentic AI\"), \"namespace\", \"materials\", \"job\", \"Agentic AI\"), \"service\", \"NodePort 30080\", \"job\", \"Agentic AI\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"Agentic AI\"), \"deployment\", \"sem\", \"job\", \"SEM classifier\"), \"namespace\", \"materials\", \"job\", \"SEM classifier\"), \"service\", \"NodePort 30082\", \"job\", \"SEM classifier\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"SEM classifier\"), \"deployment\", \"rag\", \"job\", \"RAG assistant\"), \"namespace\", \"materials\", \"job\", \"RAG assistant\"), \"service\", \"NodePort 30083\", \"job\", \"RAG assistant\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"RAG assistant\"), \"deployment\", \"quality-copilot\", \"job\", \"SAP BTP Quality Copilot\"), \"namespace\", \"materials\", \"job\", \"SAP BTP Quality Copilot\"), \"service\", \"NodePort 30084\", \"job\", \"SAP BTP Quality Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"SAP BTP Quality Copilot\"), \"deployment\", \"cortex-copilot\", \"job\", \"Snowflake Cortex Copilot\"), \"namespace\", \"materials\", \"job\", \"Snowflake Cortex Copilot\"), \"service\", \"NodePort 30085\", \"job\", \"Snowflake Cortex Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Snowflake Cortex Copilot\"), \"deployment\", \"not in k3s\", \"job\", \"Axle fracture ML\"), \"namespace\", \"-\", \"job\", \"Axle fracture ML\"), \"service\", \"-\", \"job\", \"Axle fracture ML\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Axle fracture ML\"), \"deployment\", \"not in k3s\", \"job\", \"Agentic AI Security Toolchain\"), \"namespace\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"service\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Agentic AI Security Toolchain\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(max by (job) (probe_duration_seconds), \"deployment\", \"agentic\", \"job\", \"Agentic AI\"), \"namespace\", \"materials\", \"job\", \"Agentic AI\"), \"service\", \"NodePort 30080\", \"job\", \"Agentic AI\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"Agentic AI\"), \"deployment\", \"sem\", \"job\", \"SEM classifier\"), \"namespace\", \"materials\", \"job\", \"SEM classifier\"), \"service\", \"NodePort 30082\", \"job\", \"SEM classifier\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"SEM classifier\"), \"deployment\", \"rag\", \"job\", \"RAG assistant\"), \"namespace\", \"materials\", \"job\", \"RAG assistant\"), \"service\", \"NodePort 30083\", \"job\", \"RAG assistant\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"RAG assistant\"), \"deployment\", \"quality-copilot\", \"job\", \"SAP BTP Quality Copilot\"), \"namespace\", \"materials\", \"job\", \"SAP BTP Quality Copilot\"), \"service\", \"NodePort 30084\", \"job\", \"SAP BTP Quality Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"SAP BTP Quality Copilot\"), \"deployment\", \"cortex-copilot\", \"job\", \"Snowflake Cortex Copilot\"), \"namespace\", \"materials\", \"job\", \"Snowflake Cortex Copilot\"), \"service\", \"NodePort 30085\", \"job\", \"Snowflake Cortex Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Snowflake Cortex Copilot\"), \"deployment\", \"not in k3s\", \"job\", \"Axle fracture ML\"), \"namespace\", \"-\", \"job\", \"Axle fracture ML\"), \"service\", \"-\", \"job\", \"Axle fracture ML\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Axle fracture ML\"), \"deployment\", \"not in k3s\", \"job\", \"Agentic AI Security Toolchain\"), \"namespace\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"service\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Agentic AI Security Toolchain\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(max by (job) (probe_http_status_code), \"deployment\", \"agentic\", \"job\", \"Agentic AI\"), \"namespace\", \"materials\", \"job\", \"Agentic AI\"), \"service\", \"NodePort 30080\", \"job\", \"Agentic AI\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"Agentic AI\"), \"deployment\", \"sem\", \"job\", \"SEM classifier\"), \"namespace\", \"materials\", \"job\", \"SEM classifier\"), \"service\", \"NodePort 30082\", \"job\", \"SEM classifier\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"SEM classifier\"), \"deployment\", \"rag\", \"job\", \"RAG assistant\"), \"namespace\", \"materials\", \"job\", \"RAG assistant\"), \"service\", \"NodePort 30083\", \"job\", \"RAG assistant\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"RAG assistant\"), \"deployment\", \"quality-copilot\", \"job\", \"SAP BTP Quality Copilot\"), \"namespace\", \"materials\", \"job\", \"SAP BTP Quality Copilot\"), \"service\", \"NodePort 30084\", \"job\", \"SAP BTP Quality Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"SAP BTP Quality Copilot\"), \"deployment\", \"cortex-copilot\", \"job\", \"Snowflake Cortex Copilot\"), \"namespace\", \"materials\", \"job\", \"Snowflake Cortex Copilot\"), \"service\", \"NodePort 30085\", \"job\", \"Snowflake Cortex Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Snowflake Cortex Copilot\"), \"deployment\", \"not in k3s\", \"job\", \"Axle fracture ML\"), \"namespace\", \"-\", \"job\", \"Axle fracture ML\"), \"service\", \"-\", \"job\", \"Axle fracture ML\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Axle fracture ML\"), \"deployment\", \"not in k3s\", \"job\", \"Agentic AI Security Toolchain\"), \"namespace\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"service\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Agentic AI Security Toolchain\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace((max by (job) (probe_ssl_earliest_cert_expiry) - time()) / 86400, \"deployment\", \"agentic\", \"job\", \"Agentic AI\"), \"namespace\", \"materials\", \"job\", \"Agentic AI\"), \"service\", \"NodePort 30080\", \"job\", \"Agentic AI\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"Agentic AI\"), \"deployment\", \"sem\", \"job\", \"SEM classifier\"), \"namespace\", \"materials\", \"job\", \"SEM classifier\"), \"service\", \"NodePort 30082\", \"job\", \"SEM classifier\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"SEM classifier\"), \"deployment\", \"rag\", \"job\", \"RAG assistant\"), \"namespace\", \"materials\", \"job\", \"RAG assistant\"), \"service\", \"NodePort 30083\", \"job\", \"RAG assistant\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"RAG assistant\"), \"deployment\", \"quality-copilot\", \"job\", \"SAP BTP Quality Copilot\"), \"namespace\", \"materials\", \"job\", \"SAP BTP Quality Copilot\"), \"service\", \"NodePort 30084\", \"job\", \"SAP BTP Quality Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"SAP BTP Quality Copilot\"), \"deployment\", \"cortex-copilot\", \"job\", \"Snowflake Cortex Copilot\"), \"namespace\", \"materials\", \"job\", \"Snowflake Cortex Copilot\"), \"service\", \"NodePort 30085\", \"job\", \"Snowflake Cortex Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Snowflake Cortex Copilot\"), \"deployment\", \"not in k3s\", \"job\", \"Axle fracture ML\"), \"namespace\", \"-\", \"job\", \"Axle fracture ML\"), \"service\", \"-\", \"job\", \"Axle fracture ML\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Axle fracture ML\"), \"deployment\", \"not in k3s\", \"job\", \"Agentic AI Security Toolchain\"), \"namespace\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"service\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Agentic AI Security Toolchain\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "F"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(label_replace(max by (job) (timestamp(probe_success)) * 1000, \"deployment\", \"agentic\", \"job\", \"Agentic AI\"), \"namespace\", \"materials\", \"job\", \"Agentic AI\"), \"service\", \"NodePort 30080\", \"job\", \"Agentic AI\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"Agentic AI\"), \"deployment\", \"sem\", \"job\", \"SEM classifier\"), \"namespace\", \"materials\", \"job\", \"SEM classifier\"), \"service\", \"NodePort 30082\", \"job\", \"SEM classifier\"), \"hosted_on\", \"Hugging Face Space\", \"job\", \"SEM classifier\"), \"deployment\", \"rag\", \"job\", \"RAG assistant\"), \"namespace\", \"materials\", \"job\", \"RAG assistant\"), \"service\", \"NodePort 30083\", \"job\", \"RAG assistant\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"RAG assistant\"), \"deployment\", \"quality-copilot\", \"job\", \"SAP BTP Quality Copilot\"), \"namespace\", \"materials\", \"job\", \"SAP BTP Quality Copilot\"), \"service\", \"NodePort 30084\", \"job\", \"SAP BTP Quality Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"SAP BTP Quality Copilot\"), \"deployment\", \"cortex-copilot\", \"job\", \"Snowflake Cortex Copilot\"), \"namespace\", \"materials\", \"job\", \"Snowflake Cortex Copilot\"), \"service\", \"NodePort 30085\", \"job\", \"Snowflake Cortex Copilot\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Snowflake Cortex Copilot\"), \"deployment\", \"not in k3s\", \"job\", \"Axle fracture ML\"), \"namespace\", \"-\", \"job\", \"Axle fracture ML\"), \"service\", \"-\", \"job\", \"Axle fracture ML\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Axle fracture ML\"), \"deployment\", \"not in k3s\", \"job\", \"Agentic AI Security Toolchain\"), \"namespace\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"service\", \"-\", \"job\", \"Agentic AI Security Toolchain\"), \"hosted_on\", \"GitHub Pages\", \"job\", \"Agentic AI Security Toolchain\")",
+          "format": "table",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "G"
+        }
+      ],
+      "title": "Workloads",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "indexByName": {
+              "Value #A": 5,
+              "Value #B": 6,
+              "Value #C": 7,
+              "Value #D": 8,
+              "Value #E": 9,
+              "Value #F": 10,
+              "Value #G": 11,
+              "deployment": 1,
+              "hosted_on": 4,
+              "job": 0,
+              "namespace": 2,
+              "service": 3
+            },
+            "renameByName": {
+              "Value #A": "Status",
+              "Value #B": "Uptime 24h",
+              "Value #C": "Uptime 7d",
+              "Value #D": "Response",
+              "Value #E": "HTTP",
+              "Value #F": "SSL days",
+              "Value #G": "Last check",
+              "deployment": "Deployment",
+              "hosted_on": "Now hosted on",
+              "job": "Workload",
+              "namespace": "Namespace",
+              "service": "Service (k3s)"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Namespace"
+              }
+            ]
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "UP/DOWN per workload over time. Each point is the most recent check result within the last 6 minutes, because checks run every 3 to 5 minutes.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0
+          },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "#8B1E1E",
+                  "index": 1,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "#1F6B4A",
+                  "index": 0,
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8B1E1E",
+                "value": null
+              },
+              {
+                "color": "#1F6B4A",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 20
+      },
+      "id": 10,
+      "interval": "1m",
+      "options": {
+        "alignValue": "left",
+        "legend": {
+          "showLegend": false
+        },
+        "mergeValues": true,
+        "rowHeight": 0.85,
+        "showValue": "never",
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "max by (job) (last_over_time(probe_success[6m]))",
+          "legendFormat": "{{job}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Status history",
+      "type": "state-timeline"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "End-to-end HTTPS check duration (DNS, connect, TLS, server processing, transfer) from Frankfurt, per workload.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisSoftMin": 0,
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "showPoints": "always",
+            "spanNulls": 600000,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1F6B4A",
+                "value": null
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 16,
+        "x": 0,
+        "y": 29
+      },
+      "id": 11,
+      "interval": "1m",
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "max",
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "max by (job) (last_over_time(probe_duration_seconds[6m]))",
+          "legendFormat": "{{job}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Response time by workload",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Days until each workload's TLS certificate expires (probe_ssl_earliest_cert_expiry). Red below 14 days, amber below 30.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "max": 400,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8B1E1E",
+                "value": null
+              },
+              {
+                "color": "#B5762A",
+                "value": 14
+              },
+              {
+                "color": "#1F6B4A",
+                "value": 30
+              }
+            ]
+          },
+          "unit": "suffix: d"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 8,
+        "x": 16,
+        "y": 29
+      },
+      "id": 12,
+      "options": {
+        "displayMode": "lcd",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "(max by (job) (probe_ssl_earliest_cert_expiry) - time()) / 86400",
+          "instant": true,
+          "legendFormat": "{{job}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "SSL certificate · days left",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Successful checks divided by all checks per workload over the last 24 h. Monitoring began on 3 Dec 2026, so this covers the checks run since then.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2,
+          "max": 100,
+          "min": 90,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#8B1E1E",
+                "value": null
+              },
+              {
+                "color": "#B5762A",
+                "value": 95
+              },
+              {
+                "color": "#1F6B4A",
+                "value": 99
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 0,
+        "y": 38
+      },
+      "id": 13,
+      "options": {
+        "displayMode": "basic",
+        "namePlacement": "left",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "sizing": "auto",
+        "valueMode": "color"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "100 * sum by (job) (sum_over_time(probe_success[24h])) / sum by (job) (count_over_time(probe_success[24h]))",
+          "instant": true,
+          "legendFormat": "{{job}}",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Uptime by workload · 24h",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Average time per HTTP phase across all workloads (probe_http_duration_seconds): DNS resolve, TCP connect, TLS handshake, server processing, transfer.",
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "axisSoftMin": 0,
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "gradientMode": "opacity",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "showPoints": "always",
+            "spanNulls": 600000,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            }
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#1F6B4A",
+                "value": null
+              }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 10,
+        "y": 38
+      },
+      "id": 14,
+      "interval": "1m",
+      "options": {
+        "legend": {
+          "calcs": [
+            "mean",
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "avg by (phase) (last_over_time(probe_http_duration_seconds[6m]))",
+          "legendFormat": "{{phase}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Latency breakdown by HTTP phase",
+      "type": "timeseries"
+    },
+    {
+      "description": "Static reference table taken from the Kubernetes manifests. It records what was deployed and where each workload runs now. It contains no live metrics.",
+      "gridPos": {
+        "h": 14,
+        "w": 16,
+        "x": 0,
+        "y": 46
+      },
+      "id": 15,
+      "options": {
+        "content": "<div style=\"font-family:Helvetica Neue,Arial,sans-serif;\"><div style=\"font-size:12px;color:#9a9a9a;margin-bottom:6px;\">Static inventory from the k3s manifests (<code>k8s/apps.yaml</code>, <code>monitoring.yaml</code>, <code>grafana.yaml</code>, plus <code>deploy/k8s.yaml</code> in the Cortex and SAP BTP repos). Replica counts are the desired values in the manifests. They are not live pod counts.</div><table style=\"width:100%;border-collapse:collapse;\"><thead><tr><th style=\"text-align:left;padding:6px 10px;border-bottom:1px solid #3a3a3a;color:#9a9a9a;font-weight:500;font-size:12px;letter-spacing:.04em;\">NAMESPACE</th><th style=\"text-align:left;padding:6px 10px;border-bottom:1px solid #3a3a3a;color:#9a9a9a;font-weight:500;font-size:12px;letter-spacing:.04em;\">DEPLOYMENT</th><th style=\"text-align:left;padding:6px 10px;border-bottom:1px solid #3a3a3a;color:#9a9a9a;font-weight:500;font-size:12px;letter-spacing:.04em;\">IMAGE</th><th style=\"text-align:left;padding:6px 10px;border-bottom:1px solid #3a3a3a;color:#9a9a9a;font-weight:500;font-size:12px;letter-spacing:.04em;\">PORT / SERVICE</th><th style=\"text-align:left;padding:6px 10px;border-bottom:1px solid #3a3a3a;color:#9a9a9a;font-weight:500;font-size:12px;letter-spacing:.04em;\">REPLICAS</th><th style=\"text-align:left;padding:6px 10px;border-bottom:1px solid #3a3a3a;color:#9a9a9a;font-weight:500;font-size:12px;letter-spacing:.04em;\">NOW HOSTED ON</th></tr></thead><tbody><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">agentic</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials-agent:latest · streamlit apps/agentic_materials_app.py</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">8080 → NodePort 30080</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\"><a href=\"https://shyam-sunder-chiliveri-materials-intelligence.hf.space\" style=\"color:#8ab4f8\">Hugging Face Space</a></td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">sem</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials-agent:latest · streamlit apps/image_classifier_app.py</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">8080 → NodePort 30082</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\"><a href=\"https://shyam-sunder-chiliveri-sem-classifier.hf.space\" style=\"color:#8ab4f8\">Hugging Face Space</a></td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">rag</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials-agent:latest · streamlit apps/materials_rag_streamlit_app.py</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">8080 → NodePort 30083</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\"><a href=\"https://shyam-gupta-chiliveri.github.io/materials-intelligence/rag/\" style=\"color:#8ab4f8\">GitHub Pages</a></td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">quality-copilot</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">quality-copilot:latest</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">8080 → NodePort 30084</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\"><a href=\"https://shyam-gupta-chiliveri.github.io/SAP-BTP-Quality-Copilot/\" style=\"color:#8ab4f8\">GitHub Pages</a></td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">materials</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">cortex-copilot</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">cortex-copilot:latest</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">8080 → NodePort 30085</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\"><a href=\"https://shyam-gupta-chiliveri.github.io/Snowflake-Cortex-Materials-Copilot/\" style=\"color:#8ab4f8\">GitHub Pages</a></td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">monitoring</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">prometheus</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">prom/prometheus:v2.55.1 · scrape 15s</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">9090 (ClusterIP)</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">Grafana Cloud hosted Prometheus</td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">monitoring</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">grafana</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">grafana/grafana:11.3.0</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">3000 → NodePort 30300</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">Grafana Cloud (this stack)</td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">monitoring</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">blackbox</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">prom/blackbox-exporter:v0.25.0</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">9115 (ClusterIP)</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">Synthetic Monitoring · Frankfurt probe</td></tr><tr><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">monitoring</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">node-exporter</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">prom/node-exporter:v1.8.2</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">9100 (ClusterIP)</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\">1</td><td style=\"padding:6px 10px;border-bottom:1px solid #2c3235;font-size:13px;\"><span style=\"color:#9a9a9a\">Retired with the VM</span></td></tr></tbody></table><div style=\"font-size:12px;color:#9a9a9a;margin-top:6px;\">Axle fracture ML and Agentic AI Security Toolchain never ran in k3s. They have always been on GitHub Pages and are monitored above with the same checks.</div></div>",
+        "mode": "html"
+      },
+      "title": "Workload inventory · from manifests (not live)",
+      "transparent": false,
+      "type": "text"
+    },
+    {
+      "description": "Status of the original k3s node. This is a text note, not a metric: the VM was retired and node-exporter stopped reporting.",
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 46
+      },
+      "id": 16,
+      "options": {
+        "content": "<div style=\"font-family:Helvetica Neue,Arial,sans-serif;font-size:13px;line-height:1.6;color:#c8c8c8;\">\n<div style=\"letter-spacing:.2em;font-size:11px;color:#8b8b8b;margin-bottom:6px;\">NODE · materials-intelligence</div>\n<div style=\"font-size:20px;font-weight:300;color:#f3f3f3;margin-bottom:8px;\">Retired <span style=\"font-size:12px;color:#9a9a9a;\">· node-exporter no longer reporting</span></div>\n<table style=\"border-collapse:collapse;width:100%;\">\n<tr><td style=\"color:#9a9a9a;padding:2px 8px 2px 0;\">Platform</td><td>Oracle Cloud Always Free · eu-frankfurt-1</td></tr>\n<tr><td style=\"color:#9a9a9a;padding:2px 8px 2px 0;\">Shape</td><td>VM.Standard.A1.Flex · 4 OCPU · 24 GB (Ampere ARM)</td></tr>\n<tr><td style=\"color:#9a9a9a;padding:2px 8px 2px 0;\">Distribution</td><td>k3s, single node</td></tr>\n<tr><td style=\"color:#9a9a9a;padding:2px 8px 2px 0;\">Scraping</td><td>Prometheus every 15 s · node-exporter :9100</td></tr>\n</table>\n<p style=\"margin:10px 0 0;\">The k3s node on the Oracle VM was retired. Node CPU, memory, disk and pod metrics stopped then, so this board leaves them out instead of showing empty panels or made-up values. The workloads still run at their new hosts and are checked live above.</p>\n</div>",
+        "mode": "html"
+      },
+      "title": "k3s node · retired",
+      "transparent": false,
+      "type": "text"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-prom"
+      },
+      "description": "Number of Synthetic Monitoring check results recorded in the last hour, across all workloads.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#3274D9",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 56
+      },
+      "id": 17,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "expr": "sum(count_over_time(probe_success[1h]))",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Checks run · last 1h",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "grafanacloud-usage"
+      },
+      "description": "Active metric series in this stack's hosted Prometheus, from the grafanacloud-usage datasource.",
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#3274D9",
+                "value": null
+              }
+            ]
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 56
+      },
+      "id": 18,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-usage"
+          },
+          "expr": "sum(grafanacloud_instance_active_series)",
+          "instant": true,
+          "legendFormat": "",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Active series · Grafana Cloud",
+      "type": "stat"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 39,
+  "tags": [
+    "k3s",
+    "kubernetes",
+    "materials-intelligence",
+    "synthetic-monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "1m",
+      "5m",
+      "15m"
+    ]
+  },
+  "timezone": "browser",
+  "title": "Materials Intelligence · Kubernetes workloads",
+  "uid": "mi-k8s"
+}

@@ -7,7 +7,9 @@ This repository is the **Grafana operations board** for three public materials-e
 
 Kubernetes monitoring: [https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56](https://braveplateau1456.grafana.net/public-dashboards/6179a4a3f5904d0290cab034f057fb56)
 
-Both boards now run on Grafana Cloud. Grafana Cloud Synthetic Monitoring checks the public sites from Frankfurt. The Oracle VM panels (CPU, memory, disk, uptime) show No data since that machine was retired.
+Both boards now run on Grafana Cloud. Grafana Cloud Synthetic Monitoring checks the public sites from Frankfurt. The Kubernetes board lists every former k3s workload with live uptime, response time and SSL data, and a static inventory taken from the manifests. On the main board, the Oracle VM panels (CPU, memory, disk, uptime) show No data because that machine was retired.
+
+`grafana-cloud/` holds the live dashboard JSON exported from the stack (`mi-k8s.json` for the Kubernetes board, `mi-platform.json` for the main board). To restore a board, import the file into Grafana Cloud.
 
 Hosted on Oracle Cloud Always Free (Ampere ARM, Frankfurt) with k3s, Prometheus, and Grafana. Cost: **€0**.
 
@@ -48,6 +50,7 @@ k8s/
   monitoring.yaml        Prometheus, node-exporter, blackbox
   grafana.yaml           Grafana + provisioned dashboard
   dashboards/platform.json
+grafana-cloud/           live Grafana Cloud dashboards (mi-k8s, mi-platform) exported from the stack
 terraform/               Oracle Cloud VM and network (do not apply over the live VM)
 scripts/bootstrap.sh     install k3s, import image, apply manifests
 ```
